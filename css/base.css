@@ -1,0 +1,100 @@
+/*
+ * base.css — colours, general text, header, menu, buttons and footer.
+ *
+ * Colours come from the trams: blue and cream (Alexandria), red (Bratislava).
+ * light-dark(a, b) gives "a" in the light theme and "b" in the dark one.
+ * Margins use inline-start / inline-end instead of left / right, so the same
+ * rules work in Arabic (right to left) and in English.
+ * The rules of each screen are in screens.css.
+ */
+
+/* ===== Colours ===== */
+:root {
+  color-scheme: light dark;
+  --blue: #1c4f9f;
+  --blue-deep: #133a78;
+  --cream: #fff3d1;
+  --yellow: #f6c445;
+  --ground: light-dark(#fffaf0, #0f1c33);
+  --card: light-dark(#ffffff, #182a49);
+  --ink: light-dark(#14233f, #f8efd8);
+  --soft-ink: light-dark(#4a5876, #b9c3d8);
+  --line: light-dark(#d9cfb4, #35496e);
+  --link: light-dark(#1c4f9f, #9cc4ff);
+  --red: #c81f2a;
+  --sky-top: light-dark(#7cc6dc, #13244a);
+  --sky-low: light-dark(#fdeec6, #5a5f8f);
+  --sun: light-dark(#ffd35c, #f8efd8);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ===== General ===== */
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.75 Almarai, "Noto Sans Arabic", system-ui, sans-serif;
+  overflow-x: clip;
+}
+html[lang="en"] body { line-height: 1.6; }
+h1, h2 { font-family: Lalezar, Almarai, sans-serif; font-weight: 400; line-height: 1.2; margin: 0 0 .4em; text-wrap: balance; }
+h1 { font-size: clamp(32px, 6vw, 48px); }
+h1:focus { outline: none; }
+h2 { font-size: 26px; }
+p { margin: 0 0 1em; }
+a { color: var(--link); }
+ul, ol { padding: 0; margin: 0; list-style: none; }
+.band { max-width: 1120px; margin-inline: auto; padding: 32px max(16px, 4vw); }
+.narrow { max-width: 720px; }
+.lead { font-size: 20px; max-width: 62ch; }
+.small { font-size: 14px; color: var(--soft-ink); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+
+/* ===== Header and menu ===== */
+.top {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 16px;
+  padding: 8px max(16px, 4vw);
+  background: var(--blue); color: var(--cream);
+  border-block-end: 4px solid var(--yellow);
+}
+#app-name { font: 26px/1.3 Lalezar, sans-serif; color: inherit; text-decoration: none; margin-inline-end: auto; }
+#language {
+  min-height: 44px; padding: 0 16px; border: 2px solid var(--cream); border-radius: 22px;
+  background: none; color: inherit; font: 700 16px Almarai, sans-serif; cursor: pointer;
+}
+#menu { display: flex; gap: 4px; }
+#menu a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  color: inherit; text-decoration: none; border-radius: 22px;
+}
+#menu a[aria-current] { background: var(--cream); color: var(--blue-deep); font-weight: 700; }
+#menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* On phones the menu goes to the bottom, near the thumb. */
+@media (max-width: 720px) {
+  #menu {
+    position: fixed; inset: auto 0 0; z-index: 2; justify-content: space-around;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: var(--blue); border-block-start: 4px solid var(--yellow);
+  }
+  #menu a { flex: 1; flex-direction: column; justify-content: center; gap: 0; padding: 4px; min-height: 52px; font-size: 14px; border-radius: 12px; }
+}
+
+/* ===== Buttons ===== */
+.button, main button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px;
+  border: 0; border-radius: 24px; background: var(--blue); color: var(--cream);
+  font: 700 17px/1.4 Almarai, sans-serif; text-decoration: none; cursor: pointer;
+}
+.button:hover, main button:hover { background: var(--blue-deep); }
+.button.plain, main button.plain { background: none; color: var(--link); box-shadow: inset 0 0 0 2px currentColor; }
+
+footer { background: var(--blue-deep); color: var(--cream); text-align: center; padding: 24px 16px; }
+footer p { margin: 0; }
+@media (max-width: 720px) { footer { padding-block-end: 100px; } } /* room for the fixed menu */
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

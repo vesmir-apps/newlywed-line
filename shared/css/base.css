@@ -3,6 +3,7 @@
  *
  * Colours come from the trams: blue and cream (Alexandria), red (Bratislava).
  * light-dark(a, b) gives "a" in the light theme and "b" in the dark one.
+ * The light theme is the colour of sand, not white, so that it does not dazzle.
  * Margins use inline-start / inline-end instead of left / right, so the same
  * rules work in Arabic (right to left) and in English.
  * The rules of each screen are in screens.css.
@@ -15,15 +16,16 @@
   --blue-deep: #133a78;
   --cream: #fff3d1;
   --yellow: #f6c445;
-  --ground: light-dark(#fffaf0, #0f1c33);
-  --card: light-dark(#ffffff, #182a49);
+  --ground: light-dark(#efe4cf, #0f1c33);
+  --card: light-dark(#f8f0df, #182a49);
+  --highlight: light-dark(#e5d3ae, #22365a);
   --ink: light-dark(#14233f, #f8efd8);
   --soft-ink: light-dark(#4a5876, #b9c3d8);
-  --line: light-dark(#d9cfb4, #35496e);
+  --line: light-dark(#c9b78f, #35496e);
   --link: light-dark(#1c4f9f, #9cc4ff);
   --red: #c81f2a;
   --sky-top: light-dark(#7cc6dc, #13244a);
-  --sky-low: light-dark(#fdeec6, #5a5f8f);
+  --sky-low: light-dark(#f3e2bc, #5a5f8f);
   --sun: light-dark(#ffd35c, #f8efd8);
 }
 :root[data-theme="light"] { color-scheme: light; }

@@ -10,6 +10,11 @@
 .hero-text p { font-size: 20px; max-width: 56ch; }
 .hero-text .button { background: var(--yellow); color: #14233f; }
 .hero-text .button:hover { background: #ffdb7d; }
+/* Second button of the picture: quieter than the one that starts the ride. */
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-text .button.plain, .hero-text .button.plain:hover { background: none; color: var(--cream); }
+#install-steps { margin: 16px 0 0; }
+#install-steps:empty { display: none; }
 .tram { animation: rock 2.4s ease-in-out infinite; }
 .steam { animation: rise 2.4s ease-in-out infinite; }
 @keyframes rock { 50% { transform: translateY(-3px); } }

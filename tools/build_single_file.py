@@ -45,6 +45,8 @@ def main():
     html = (APP_FOLDER / "index.html").read_text(encoding="utf-8")
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', embed_style, html)
     html = re.sub(r'<script src="([^"]+)"></script>', embed_script, html)
+    # A single file cannot be installed, so it does not need the manifest or the phone icon.
+    html = re.sub(r' *<link rel="(?:manifest|apple-touch-icon)"[^>]*>\n', "", html)
     html = html.replace('href="icon.svg"', f'href="{as_data_uri(APP_FOLDER / "icon.svg", "image/svg+xml")}"')
     RESULT.write_text(html, encoding="utf-8")
     print(f"Created {RESULT} ({RESULT.stat().st_size // 1024} KB)")

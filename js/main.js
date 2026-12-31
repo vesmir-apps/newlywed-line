@@ -6,7 +6,7 @@
  * Loaded last. Depends on all the other files.
  */
 (function () {
-  const { app, storage, logic, helpers, stops, emergencies, quizQuestions } = NewlywedLine;
+  const { app, storage, logic, helpers, install, stops, emergencies, quizQuestions } = NewlywedLine;
   const { lineView, missionsView, testView, brakeView } = NewlywedLine;
   const { text } = helpers;
 
@@ -85,6 +85,14 @@
   // ===== Actions of the buttons =====
 
   const actions = {
+    install() {
+      if (install.ask()) return;
+      const explanation = document.getElementById('install-steps');
+      explanation.textContent = text(install.isApplePhone() ? 'installStepsApple' : 'installSteps');
+      // On small phones the menu at the bottom would cover the explanation.
+      explanation.scrollIntoView({ block: 'center' });
+    },
+
     'toggle-mission'(button) {
       const today = logic.dateKey(new Date());
       updateProgress({ done: logic.toggleMission(app.progress.done, today, button.dataset.owner) });
@@ -147,6 +155,7 @@
     if (!document.hidden && ['home', 'missions'].includes(currentPage())) draw();
   });
 
+  install.start(draw); // once installed, drawing again removes the button
   window.addEventListener('hashchange', showNewScreen);
   showNewScreen();
 })();

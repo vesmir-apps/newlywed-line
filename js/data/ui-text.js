@@ -28,6 +28,15 @@ NewlywedLine.uiText = {
   heroStart: { ar: 'اركبا من أول محطة', en: 'Board at the first stop' },
   heroContinue: { ar: 'المحطة التالية: {station}', en: 'Next stop: {station}' },
   heroAgain: { ar: 'رحلة أخرى من البداية', en: 'Ride again from the start' },
+  install: { ar: 'إضافة إلى الشاشة الرئيسية', en: 'Add to home screen' },
+  installSteps: {
+    ar: 'في قائمة المتصفح (⋮)، اختارا «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».',
+    en: 'In the browser menu (⋮), choose "Add to Home screen" or "Install app".',
+  },
+  installStepsApple: {
+    ar: 'في Safari، اضغطا زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». الأفضل فعل ذلك قبل البدء، لأن التقدّم هناك يبدأ من الصفر.',
+    en: 'In Safari, tap Share and then "Add to Home Screen". It is best to do this before you start, because progress begins from zero there.',
+  },
   heroAlt: {
     ar: 'رسم لترام أزرق فوق سقفه شنط سفر، يسير من قلعة قايتباي في الإسكندرية إلى قلعة براتيسلافا.',
     en: 'Drawing of a blue tram with suitcases on its roof, travelling from the Qaitbay citadel in Alexandria to Bratislava Castle.',

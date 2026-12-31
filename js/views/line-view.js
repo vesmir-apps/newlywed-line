@@ -4,10 +4,10 @@
  * Each function returns the HTML of one screen as text; main.js puts it on the page.
  * All texts come from the app's own data files, never from the user, so they can
  * be placed in the HTML directly.
- * Depends on: helpers.js, art.js, logic.js and the data files.
+ * Depends on: helpers.js, art.js, logic.js, install.js and the data files.
  */
 NewlywedLine.lineView = (function () {
-  const { helpers, art, logic, app, stops, quotes } = NewlywedLine;
+  const { helpers, art, logic, install, app, stops, quotes } = NewlywedLine;
   const { text, pick, personName, language } = helpers;
 
   // ===== Home =====
@@ -20,6 +20,13 @@ NewlywedLine.lineView = (function () {
     if (!next) return `<a class="button" href="#${stops[0].id}">${text('heroAgain')}</a>`;
     if (next === stops[0]) return `<a class="button" href="#${next.id}">${text('heroStart')}</a>`;
     return `<a class="button" href="#${next.id}">${text('heroContinue', { station: pick(next.station) })}</a>`;
+  }
+
+  // Only where the app can be installed. The steps are written in #install-steps
+  // by main.js when the browser cannot install it with one tap.
+  function installButton() {
+    if (!install.isPossible()) return '';
+    return `<button type="button" class="button plain" id="install" data-action="install">${text('install')}</button>`;
   }
 
   function stopRow(stop) {
@@ -42,7 +49,8 @@ NewlywedLine.lineView = (function () {
         <div class="hero-text band">
           <h1 tabindex="-1">${text('heroTitle')}</h1>
           <p>${text('heroText', { ahmed: personName('ahmed'), fatma: personName('fatma') })}</p>
-          ${startButton()}
+          <div class="hero-buttons">${startButton()}${installButton()}</div>
+          <p id="install-steps" role="status"></p>
         </div>
       </section>
       <div class="band home-columns">

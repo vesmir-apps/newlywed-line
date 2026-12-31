@@ -1,0 +1,32 @@
+{
+  "name": "خط العرسان: خط فاطمة",
+  "short_name": "خط فاطمة",
+  "description": "دليل فكاهي للعرسان، يعمل بلا إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c4f9f",
+  "theme_color": "#1c4f9f",
+  "icons": [
+    {
+      "src": "../shared/icons/fatma-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/fatma-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/fatma-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

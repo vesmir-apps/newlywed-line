@@ -1,0 +1,32 @@
+{
+  "name": "خط العرسان: خط أحمد",
+  "short_name": "خط أحمد",
+  "description": "دليل فكاهي للعرسان، يعمل بلا إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c4f9f",
+  "theme_color": "#1c4f9f",
+  "icons": [
+    {
+      "src": "../shared/icons/ahmed-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/ahmed-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/ahmed-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

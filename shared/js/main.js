@@ -99,23 +99,24 @@
       redrawInPlace(button.id);
     },
 
-    'start-test'(button) {
+    'start-test'() {
       const previousIds = app.progress.lastQuiz ? app.progress.lastQuiz.questionIds : [];
       const allIds = quizQuestions.map((question) => question.id);
-      updateProgress({ quiz: logic.startQuiz(allIds, button.dataset.person, previousIds, Math.random) });
+      updateProgress({ quiz: logic.startQuiz(allIds, previousIds, Math.random) });
       showNewScreen();
     },
 
-    'phone-received'(button) {
-      updateProgress({ quiz: { ...app.progress.quiz, holder: button.dataset.person } });
-      showNewScreen();
-    },
-
+    // The same button serves for the answer of the owner and for the guess.
     answer(button) {
-      const quiz = { ...app.progress.quiz, answers: [...app.progress.quiz.answers, Number(button.dataset.option)] };
-      const finished = quiz.answers.length === logic.quizSteps(quiz).length;
+      const quiz = app.progress.quiz;
+      updateProgress({ quiz: { ...quiz, answers: [...quiz.answers, Number(button.dataset.option)] } });
+      showNewScreen();
+    },
+
+    'next-question'() {
+      const quiz = { ...app.progress.quiz, revealed: app.progress.quiz.revealed + 1 };
       const changes = { quiz };
-      if (finished) {
+      if (logic.quizStep(quiz).kind === 'result') {
         const { score, total } = logic.quizResult(quiz);
         changes.lastQuiz = { score, total, questionIds: quiz.questionIds };
       }

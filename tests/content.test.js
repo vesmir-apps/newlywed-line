@@ -52,6 +52,6 @@ test('quotations are identical to the source, word for word', () => {
 // The app may be published, so it must not say who gives it. The footer text has
 // no {word} to fill in, and config.js has no field with the name of the giver.
 test('the app does not say who gives the gift', () => {
-  assert.deepEqual(Object.keys(app.config).sort(), ['defaultLanguage', 'names']);
+  assert.deepEqual(Object.keys(app.config).sort(), ['defaultLanguage', 'names', 'owner']);
   for (const footerText of Object.values(app.uiText.gift)) assert.doesNotMatch(footerText, /[{}]/);
 });

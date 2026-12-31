@@ -48,7 +48,7 @@ NewlywedLine.missions = {
   ],
 };
 
-// Team medals, from the lowest score to the highest.
+// Medals of each phone, from the lowest score to the highest.
 NewlywedLine.medals = [
   { points: 40, name: { ar: 'تذكرة سارية', en: 'Valid ticket' }, text: { ar: 'أثبتما أنكما ركبتما عن قصد.', en: 'You have shown that you boarded on purpose.' } },
   { points: 120, name: { ar: 'مقعد بجوار الشباك', en: 'Window seat' }, text: { ar: 'بالتناوب. الاتفاق مكتوب.', en: 'By turns. The agreement is in writing.' } },

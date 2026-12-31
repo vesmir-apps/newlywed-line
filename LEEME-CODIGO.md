@@ -1,52 +1,61 @@
 # Código de «خط العرسان / The Newlywed Line»
 
-Página web sin instalación ni internet. Se abre `index.html` en un navegador. No usa librerías externas; las tres tipografías están en `fonts/` (licencia libre SIL OFL).
+Son dos apps con el mismo código: una para Ahmed (`ahmed/`) y otra para Fatma (`fatma/`). Cada uno usa la suya en su propio teléfono y le lee en voz alta al otro. Son páginas web sin cuentas ni servidor; se instalan en el teléfono y funcionan sin internet. No usan librerías externas; las tres tipografías están en `shared/fonts/` (licencia libre SIL OFL).
+
+## Qué cambia entre las dos
+
+| Parte | Cómo funciona |
+|---|---|
+| Manual | Cada app muestra solo la tarjeta de su dueño, para leerla en voz alta. Ahmed lee primero, porque algunas líneas de Fatma responden a las de él |
+| Misiones | Cada app muestra la misión secreta de su dueño y la misión de los dos. La de los dos sale de la fecha, así que es la misma en ambos teléfonos |
+| Puntos y medallas | Se cuentan en cada teléfono por separado; no se envía nada |
+| Test | Cada teléfono pregunta sobre su dueño: él lee, responde en secreto y anota lo que adivina el otro |
+| Freno de emergencia | Igual en las dos; el árabe se dirige a un hombre o a una mujer |
 
 ## Mapa de archivos
 
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | Marco de la página: encabezado, menú y pie. Carga todo lo demás en orden |
-| `js/config.js` | Nombres de la pareja e idioma inicial |
-| `js/data/ui-text.js` | Textos de botones, títulos y avisos (árabe e inglés) |
-| `js/data/stops-early.js`, `stops-late.js` | Las 9 paradas del manual |
-| `js/data/quotes.js` | Versículos y hadices. **No editar el árabe a mano** |
-| `js/data/missions.js` | Misiones diarias y medallas |
-| `js/data/quiz.js` | Preguntas y diagnósticos del test |
-| `js/data/emergencies.js` | Casos del freno de emergencia |
-| `js/logic.js` | Cálculos: misión del día, puntos, test. No toca la pantalla |
-| `js/storage.js` | Guarda el avance en el navegador (`localStorage`) |
-| `js/install.js` | Botón «Agregar a la pantalla de inicio» y arranque del modo sin internet |
-| `service-worker.js` | Guarda la app en el teléfono para usarla sin internet |
+| `index.html` | Puerta de entrada con dos botones, uno para cada app |
+| `ahmed/`, `fatma/` | Página y datos de instalación de cada app. **Se generan solos; no editar** |
+| `shared/js/config.js` | Nombres de la pareja, idioma inicial y de quién es la app |
+| `shared/js/data/ui-text.js` | Textos de botones, títulos y avisos (árabe e inglés) |
+| `shared/js/data/stops-early.js`, `stops-late.js` | Las 9 paradas del manual |
+| `shared/js/data/quotes.js` | Versículos y hadices. **No editar el árabe a mano** |
+| `shared/js/data/missions.js` | Misiones diarias y medallas |
+| `shared/js/data/quiz.js` | Preguntas y diagnósticos del test |
+| `shared/js/data/emergencies.js` | Casos del freno de emergencia |
+| `shared/js/logic.js` | Cálculos: misión del día, puntos, test. No toca la pantalla |
+| `shared/js/storage.js` | Guarda el avance en el navegador (`localStorage`), separado para cada app |
+| `shared/js/install.js` | Botón para la pantalla de inicio y arranque del modo sin internet |
+| `shared/js/art.js` | Dibujos del tranvía y las dos ciudades |
+| `shared/js/views/*.js` | Una pantalla por archivo |
+| `shared/js/main.js` | Elige la pantalla y responde a los botones |
+| `shared/css/` | `base.css` (colores y elementos generales), `screens.css` (cada pantalla), `door.css` (puerta de entrada), `fonts.css` |
+| `shared/icons/` | Ícono de cada app |
+| `service-worker.js` | Guarda las dos apps en el teléfono para usarlas sin internet |
 | `offline-files.js` | Lista de archivos que se guardan. **Se genera sola; no editar** |
-| `manifest.webmanifest`, `icons/` | Nombre, colores e íconos de la app instalada |
-| `js/art.js` | Dibujos del tranvía y las dos ciudades |
-| `js/views/*.js` | Una pantalla por archivo |
-| `js/main.js` | Elige la pantalla y responde a los botones |
-| `css/base.css`, `css/screens.css`, `css/fonts.css` | Colores y elementos generales, cada pantalla, tipografías |
+| `tools/page.template.html` | Plantilla de la página de las dos apps |
+| `tools/build_all.py` | Rehace todo lo que se genera |
 | `tests/` | Pruebas automáticas |
-| `tools/make_offline_list.py` | Rehace `offline-files.js` |
-| `tools/build_single_file.py` | Junta todo en un solo archivo HTML para enviar |
 
 ## Cómo se conecta
 
-`data` → `logic.js` y `storage.js` → `views` → `main.js`. La dirección decide la pantalla: `#home`, `#missions`, `#test`, `#brake`, `#sos-…` o el id de una parada.
+`data` → `logic.js` y `storage.js` → `views` → `main.js`. La página de cada app dice de quién es con `data-owner`. El final de la dirección decide la pantalla: `#home`, `#missions`, `#test`, `#brake`, `#sos-…` o el id de una parada.
 
 ## Dónde cambiar cada cosa
 
-- Un chiste o consejo: en `js/data/`, cambiando `ar` y `en`. No cambiar los `id`, porque el avance guardado los usa.
-- Un nombre: `js/config.js`.
-- Un color: al principio de `css/base.css`.
+- Un chiste o consejo: en `shared/js/data/`, cambiando `ar` y `en`. Si tiene `arFatma`, es la versión en árabe que le habla a ella: hay que cambiarla también. No cambiar los `id`, porque el avance guardado los usa.
+- Un nombre: `shared/js/config.js`. El nombre bajo el ícono: `tools/build_pages.py`.
+- Un color: al principio de `shared/css/base.css`.
+
+## Después de cualquier cambio
+
+`python3 tools/build_all.py` rehace las páginas, la lista de archivos sin internet y las versiones en un solo archivo (`newlywed-line-ahmed.html` y `newlywed-line-fatma.html`). Sin esto, los teléfonos que ya tienen la app no reciben el cambio; una prueba lo avisa.
+
+Los teléfonos descargan la versión nueva al abrir la app y la muestran la próxima vez que se abre.
 
 ## Pruebas
 
-Desde la carpeta `app/` (necesita Node 22): `node --test tests/*.test.js`
-
-Comprueban los cálculos, que cada texto exista en los dos idiomas y que las citas sean iguales a la fuente (`tests/quote-sources.json`).
-
-Después de cualquier cambio, en este orden:
-
-1. `python3 tools/make_offline_list.py` rehace la lista de archivos. Sin esto, los teléfonos que ya tienen la app no reciben el cambio (una prueba lo avisa).
-2. `python3 tools/build_single_file.py` rehace `newlywed-line.html`.
-
-Los teléfonos descargan la versión nueva al abrir la app y la muestran la próxima vez que se cierra y se abre.
+- Cálculos y textos (necesita Node 22 y Python 3): `node --test tests/*.test.js`
+- Recorrido completo de las dos apps en un navegador (necesita Playwright): `node tests/browser/walkthrough.js`

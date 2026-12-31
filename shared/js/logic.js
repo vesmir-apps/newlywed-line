@@ -11,7 +11,7 @@ NewlywedLine.logic = (function () {
   // ===== Configuration =====
 
   const POINTS = { ahmed: 10, fatma: 10, both: 20 };
-  const QUESTIONS_PER_PERSON = 4;
+  const QUESTIONS_PER_TEST = 6;
   const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
   // ===== Text =====
@@ -46,7 +46,8 @@ NewlywedLine.logic = (function () {
 
   // ===== Missions =====
 
-  // One mission from each list. The lists advance at different speeds so that the
+  // One mission from each list. Both phones calculate the same three from the date, so
+  // the mission for two is equal on both without sending anything. The lists advance at different speeds so that the
   // same three missions do not always appear together.
   function pickDailyMissions(missions, date) {
     const day = dayNumber(date);
@@ -56,6 +57,11 @@ NewlywedLine.logic = (function () {
       { owner: 'fatma', points: POINTS.fatma, mission: missions.fatma[(day + cycle) % missions.fatma.length] },
       { owner: 'both', points: POINTS.both, mission: missions.both[(day + 3 * cycle) % missions.both.length] },
     ];
+  }
+
+  // The missions that one person may see: their own and the one for both.
+  function missionsFor(owner, missions, date) {
+    return pickDailyMissions(missions, date).filter((item) => item.owner === owner || item.owner === 'both');
   }
 
   // "done" is an object like { "2026-12-30": ["ahmed", "both"] }.
@@ -81,50 +87,32 @@ NewlywedLine.logic = (function () {
     return copy;
   }
 
-  // Starts a test. "holder" is who has the phone in their hands right now.
+  // Each phone asks about its owner. The owner answers in secret and then marks what
+  // the other person guessed aloud, so "answers" goes: answer, guess, answer, guess...
+  // "revealed" counts the questions whose result has already been read.
   // Questions of the previous test go last, so a new test brings new questions.
-  function startQuiz(questionIds, first, previousIds, random) {
+  function startQuiz(questionIds, previousIds, random) {
     const fresh = questionIds.filter((id) => !previousIds.includes(id));
     const used = questionIds.filter((id) => previousIds.includes(id));
     const ordered = [...shuffle(fresh, random), ...shuffle(used, random)];
-    return { first, holder: first, questionIds: ordered.slice(0, QUESTIONS_PER_PERSON * 2), answers: [] };
+    return { questionIds: ordered.slice(0, QUESTIONS_PER_TEST), answers: [], revealed: 0 };
   }
 
-  // The 16 steps of a test. The order needs the phone to change hands only twice:
-  //   first answers about self → second guesses, then answers about self → first guesses.
-  function quizSteps(quiz) {
-    const second = quiz.first === 'ahmed' ? 'fatma' : 'ahmed';
-    const aboutFirst = quiz.questionIds.slice(0, QUESTIONS_PER_PERSON);
-    const aboutSecond = quiz.questionIds.slice(QUESTIONS_PER_PERSON);
-    const makeSteps = (ids, subject, answerer) => ids.map((questionId) => ({ questionId, subject, answerer }));
-    return [
-      ...makeSteps(aboutFirst, quiz.first, quiz.first),
-      ...makeSteps(aboutFirst, quiz.first, second),
-      ...makeSteps(aboutSecond, second, second),
-      ...makeSteps(aboutSecond, second, quiz.first),
-    ];
+  // What the screen must show now: "answer", "guess", "reveal" or "result".
+  function quizStep(quiz) {
+    const index = quiz.revealed;
+    if (index === quiz.questionIds.length) return { kind: 'result' };
+    const answersOfThisQuestion = quiz.answers.length - index * 2;
+    return { kind: ['answer', 'guess', 'reveal'][answersOfThisQuestion], index, questionId: quiz.questionIds[index] };
   }
 
-  // The last answer can be undone only by the person who gave it, so that nobody
-  // can go back and see the other's answers.
-  function canUndoAnswer(quiz) {
-    if (quiz.answers.length === 0) return false;
-    return quizSteps(quiz)[quiz.answers.length - 1].answerer === quiz.holder;
-  }
-
-  // Compares guesses with real answers once the 16 answers are in.
+  // Compares the real answer and the guess of every question already answered.
   function quizResult(quiz) {
-    const comparisons = quizSteps(quiz)
-      .map((step, index) => ({ ...step, option: quiz.answers[index] }))
-      .filter((step) => step.subject === step.answerer)
-      .map((truth) => {
-        const guessIndex = quizSteps(quiz).findIndex(
-          (step) => step.questionId === truth.questionId && step.answerer !== truth.subject
-        );
-        const guess = quiz.answers[guessIndex];
-        return { questionId: truth.questionId, subject: truth.subject, truth: truth.option, guess, correct: truth.option === guess };
-      });
-    return { comparisons, score: comparisons.filter((item) => item.correct).length, total: comparisons.length };
+    const comparisons = quiz.questionIds
+      .map((questionId, index) => ({ questionId, truth: quiz.answers[index * 2], guess: quiz.answers[index * 2 + 1] }))
+      .filter((item) => item.guess !== undefined)
+      .map((item) => ({ ...item, correct: item.truth === item.guess }));
+    return { comparisons, score: comparisons.filter((item) => item.correct).length, total: quiz.questionIds.length };
   }
 
   // First diagnosis whose limit is not exceeded by the score.
@@ -133,7 +121,7 @@ NewlywedLine.logic = (function () {
   }
 
   return {
-    POINTS, fillText, formatNumber, dateKey, pickDailyMissions, toggleMission, totalPoints,
-    startQuiz, quizSteps, canUndoAnswer, quizResult, pickDiagnosis,
+    POINTS, fillText, formatNumber, dateKey, pickDailyMissions, missionsFor, toggleMission, totalPoints,
+    startQuiz, quizStep, quizResult, pickDiagnosis,
   };
 })();

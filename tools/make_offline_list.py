@@ -15,8 +15,10 @@ import sys
 from pathlib import Path
 
 APP_FOLDER = Path(__file__).resolve().parent.parent
-NEEDED_FOLDERS = ["css", "fonts", "icons", "js"]
-NEEDED_FILES = ["index.html", "icon.svg", "manifest.webmanifest"]
+NEEDED_FOLDERS = ["ahmed", "fatma", "shared"]
+NEEDED_FILES = ["index.html"]
+# Addresses without a file name, the ones that people open.
+ADDRESSES = ["./", "ahmed/", "fatma/"]
 NOT_NEEDED = {".txt"}  # licences of the typefaces
 
 
@@ -39,8 +41,7 @@ def version_of(files):
 
 def main():
     files = needed_files()
-    # "./" is the address without a file name, the one people open.
-    content = json.dumps({"version": version_of(files), "files": ["./", *files]}, indent=2)
+    content = json.dumps({"version": version_of(files), "files": [*ADDRESSES, *files]}, indent=2)
     text = f"/* Made by tools/make_offline_list.py. Do not change it by hand. */\nself.OFFLINE = {content};\n"
     if "--print" in sys.argv:
         sys.stdout.write(text)

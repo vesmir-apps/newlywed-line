@@ -8,7 +8,7 @@
  */
 NewlywedLine.lineView = (function () {
   const { helpers, art, logic, install, app, stops, quotes } = NewlywedLine;
-  const { text, pick, personName, language } = helpers;
+  const { text, pick, personName, language, owner } = helpers;
 
   // ===== Home =====
 
@@ -68,7 +68,7 @@ NewlywedLine.lineView = (function () {
           </section>
           <a class="panel" href="#missions">
             <h2>${text('todayTitle')}</h2>
-            <p>${text('todayDone', { done: today.length, total: 3 })}</p>
+            <p>${text('todayDone', { done: today.length, total: 2 })}</p>
             <span class="link">${text('todayOpen')}</span>
           </a>
           <a class="brake-link" href="#brake">${text('brakeTeaser')}</a>
@@ -79,12 +79,16 @@ NewlywedLine.lineView = (function () {
 
   // ===== One stop of the manual =====
 
-  function ticket(stop, person) {
+  // Only the ticket of the owner: the other one is heard, not seen.
+  // Ahmed always reads first, because some of Fatma's lines answer his.
+  function ownTicket(stop) {
     return `
-      <section class="ticket ${person}">
-        <h2>${text('ticketFor', { name: personName(person) })}</h2>
-        <ul>${stop[person].map((line) => `<li>${pick(line)}</li>`).join('')}</ul>
-      </section>`;
+      <p class="read-aloud">${text(`readAloud_${owner}`)}</p>
+      <section class="ticket ${owner}">
+        <h2>${text('ticketFor', { name: personName(owner) })}</h2>
+        <ul>${stop[owner].map((line) => `<li>${pick(line)}</li>`).join('')}</ul>
+      </section>
+      <p>${text(`afterReading_${owner}`)}</p>`;
   }
 
   // The verse or hadith: always apart, with its source and without jokes.
@@ -112,7 +116,7 @@ NewlywedLine.lineView = (function () {
       </header>
       <div class="band">
         <p class="lead">${pick(stop.note)}</p>
-        <div class="tickets">${ticket(stop, 'ahmed')}${ticket(stop, 'fatma')}</div>
+        <div class="own-ticket">${ownTicket(stop)}</div>
         <div class="serious">
           <section class="advice"><h2>${text('adviceTitle')}</h2><p>${pick(stop.advice)}</p></section>
           ${quoteBlock(quotes[stop.quote])}

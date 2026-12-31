@@ -30,8 +30,9 @@ NewlywedLine.install = (function () {
       browserQuestion = event;
     });
     addEventListener('appinstalled', onInstalled);
+    // It is one folder up because it serves both apps.
     // If the files cannot be saved, the app still works with internet.
-    navigator.serviceWorker?.register('service-worker.js').catch(() => {});
+    navigator.serviceWorker?.register('../service-worker.js').catch(() => {});
   }
 
   // Returns false when the browser has no question of its own: then the screen

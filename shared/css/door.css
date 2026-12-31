@@ -1,0 +1,15 @@
+/*
+ * door.css — the page with the two buttons (index.html of the main folder).
+ * Colours and typefaces come from base.css and fonts.css, which are loaded first.
+ */
+.door { min-height: 100vh; display: grid; place-items: center; background: var(--blue); color: var(--cream); text-align: center; }
+.door main { padding: 32px 16px; max-width: 640px; }
+.door h1 { font-size: clamp(48px, 14vw, 80px); }
+.door p { font-size: 19px; }
+.door nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block-start: 32px; }
+.door nav a {
+  display: grid; justify-items: center; gap: 8px; padding: 24px 12px; border-radius: 16px;
+  background: var(--cream); color: var(--blue-deep); font: 30px/1.2 Lalezar, sans-serif; text-decoration: none;
+}
+.door nav a:hover { background: var(--yellow); }
+.door nav span { font: 700 17px Almarai, sans-serif; }

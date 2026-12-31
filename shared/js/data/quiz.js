@@ -3,7 +3,7 @@
  *
  * The questions and options are written as noun phrases ("the perfect evening"),
  * not as sentences with "he" or "she". That way the same text works in Arabic for
- * both of them, when answering about oneself and when guessing about the other.
+ * both of them, when answering and when reading the options aloud.
  * Never change an id or the order of the options: a test in progress is saved with them.
  * No dependencies.
  */
@@ -47,18 +47,18 @@ NewlywedLine.quizQuestions = [
     { ar: 'الأكل', en: 'The food' }, { ar: 'الدوشة', en: 'The noise' } ] },
 ];
 
-// Diagnoses. "upTo" is the highest number of correct guesses (out of 8) for each one.
+// Diagnoses. "upTo" is the highest number of correct guesses (out of 6) for each one.
 NewlywedLine.quizResults = [
-  { upTo: 2, name: { ar: 'خطّان تقابلا للتوّ', en: 'Two lines that have just met' }, text: {
+  { upTo: 1, name: { ar: 'خطّان تقابلا للتوّ', en: 'Two lines that have just met' }, text: {
     ar: 'أنتما غريبان لهما ذوق ممتاز في اختيار الغرباء. لا داعي للقلق: كل إجابة لم تعرفاها حوار جميل ما زال في انتظاركما. العلاج: سؤال واحد كل ليلة، بلا شاشات.',
     en: 'You are two strangers with excellent taste in strangers. There is no cause for concern: every answer you missed is a good conversation you still get to have. Treatment: one question a night, no screens.' } },
-  { upTo: 4, name: { ar: 'تذكرة واحدة، ومقعدان متباعدان', en: 'One ticket, seats apart' }, text: {
+  { upTo: 3, name: { ar: 'تذكرة واحدة، ومقعدان متباعدان', en: 'One ticket, seats apart' }, text: {
     ar: 'تعرفان بعضكما بالقدر الكافي لطلب الطعام، وليس بالقدر الكافي لطلب الحلو. الحالة مستقرة وتتحسّن. العلاج: مشوار طويل، وأسئلة ليس لها غرض.',
     en: 'You know each other well enough to order the food, but not the dessert. The condition is stable and improving. Treatment: a long walk and questions that serve no purpose.' } },
-  { upTo: 6, name: { ar: 'العربة نفسها', en: 'Same carriage' }, text: {
+  { upTo: 5, name: { ar: 'العربة نفسها', en: 'Same carriage' }, text: {
     ar: 'واضح أن أحدكما كان يستمع. ويُحتمل أنكما كنتما تستمعان معًا، وهي حالة نادرة. العلاج: الاستمرار، من دون غرور.',
     en: 'It is clear that one of you was listening. Possibly both, which is rare. Treatment: carry on, without becoming proud of it.' } },
-  { upTo: 8, name: { ar: 'حالة تستدعي التحقيق', en: 'A case for the inspectors' }, text: {
+  { upTo: 6, name: { ar: 'حالة تستدعي التحقيق', en: 'A case for the inspectors' }, text: {
     ar: 'إما أنكما خُلقتما لبعضكما، وإما أن أحدًا نظر إلى الإجابات. فتح المفتّش ملفًا في الموضوع. العلاج: لا يوجد، ولا حاجة إليه.',
     en: 'Either you are made for each other or somebody looked at the answers. The inspector has opened a file. Treatment: none available, none needed.' } },
 ];

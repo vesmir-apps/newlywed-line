@@ -33,13 +33,13 @@ NewlywedLine.stops.push(
     id: 'families',
     quote: 'parents',
     station: { ar: 'محطة العائلتين', en: 'Families Interchange' },
-    title: { ar: 'تزوّجتَ شخصًا واحدًا، نظريًا', en: 'You married one person, in theory' },
+    title: { ar: 'تزوّجتَ شخصًا واحدًا، نظريًا', arFatma: 'تزوّجتِ شخصًا واحدًا، نظريًا', en: 'You married one person, in theory' },
     note: {
       ar: 'تزوّج كل منكما شخصًا واحدًا. الأربعون الباقون وصلوا بمكالمة فيديو. يحبونكما، ولديهم أسئلة، وفرق التوقيت لا يعتبرونه عائقًا.',
       en: 'Each of you married one person. The other forty arrived by video call. They love you, they have questions, and they do not regard the time difference as an obstacle.',
     },
     ahmed: [
-      { ar: 'أهلها أهلك. احفظ الأسماء. سيكون هناك امتحان، وسيُعقد في فرح.', en: 'Her family is your family. Learn the names. There will be an exam, and it will be held at a wedding.' },
+      { ar: 'أهلها أهلك. احفظ الأسماء. سيكون هناك امتحان، وسيُعقد بمكالمة فيديو، بلا إنذار.', en: 'Her family is your family. Learn the names. There will be an exam, and it will be held by video call, without warning.' },
       { ar: 'ما يحدث بينكما ليس بندًا على جدول أعمال مكالمة العائلة.', en: 'What happens between the two of you is not an item on the agenda of the family call.' },
       { ar: 'امدحها أمام والدتك، ثم امدح والدتك أمامها. الخبرة كلها في التوقيت.', en: 'Praise her in front of your mother. Then praise your mother in front of her. The expertise is all in the timing.' },
     ],

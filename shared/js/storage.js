@@ -3,10 +3,11 @@
  *
  * Nothing is sent over the internet. If the browser does not allow saving, or
  * the saved data is damaged, the app starts clean instead of failing.
- * Depends on: config.js (default language).
+ * Depends on: config.js (default language and owner), quiz.js.
  */
 NewlywedLine.storage = (function () {
-  const STORAGE_KEY = 'newlywed-line-v1';
+  // One for each person, in case both apps are opened on the same device.
+  const STORAGE_KEY = `newlywed-line-${NewlywedLine.config.owner}-v2`;
 
   function emptyProgress() {
     return {
@@ -36,12 +37,15 @@ NewlywedLine.storage = (function () {
     return progress;
   }
 
-  // A test can only continue if all its questions still exist.
+  // A test can only continue if its questions still exist and its numbers make sense:
+  // the open question has between zero and two answers.
   function isValidQuiz(quiz) {
+    if (!isObject(quiz) || !Array.isArray(quiz.answers) || !Array.isArray(quiz.questionIds)) return false;
     const knownIds = NewlywedLine.quizQuestions.map((question) => question.id);
-    return isObject(quiz) && Array.isArray(quiz.answers) && Array.isArray(quiz.questionIds)
-      && quiz.questionIds.length === 8 && quiz.questionIds.every((id) => knownIds.includes(id))
-      && ['ahmed', 'fatma'].includes(quiz.first) && ['ahmed', 'fatma'].includes(quiz.holder);
+    const openAnswers = quiz.answers.length - quiz.revealed * 2;
+    return quiz.questionIds.length > 0 && quiz.questionIds.every((id) => knownIds.includes(id))
+      && Number.isInteger(quiz.revealed) && quiz.revealed >= 0 && quiz.revealed <= quiz.questionIds.length
+      && openAnswers >= 0 && openAnswers <= (quiz.revealed === quiz.questionIds.length ? 0 : 2);
   }
 
   function load() {

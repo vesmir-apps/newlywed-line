@@ -8,11 +8,12 @@
  *   station  name on the station sign
  *   title    what the chapter is about
  *   note     the comic introduction
- *   ahmed    three lines addressed to him  (masculine Arabic)
- *   fatma    three lines addressed to her  (feminine Arabic)
+ *   ahmed    three lines that Ahmed reads aloud in his app  (masculine Arabic)
+ *   fatma    three lines that Fatma reads aloud in hers  (feminine Arabic)
  *   advice   the honest advice, without a joke
  *   quote    key of the quotation in quotes.js
- * Every text has two versions: ar (Arabic, main language) and en (English).
+ * Every text has two versions: ar (Arabic, main language) and en (English). A third
+ * one, arFatma, is written only when the Arabic changes to speak to a woman.
  * Loaded by index.html before stops-late.js. No other dependencies.
  */
 globalThis.NewlywedLine = globalThis.NewlywedLine || {};
@@ -38,6 +39,7 @@ NewlywedLine.stops = [
       { ar: 'إذا قال «أنا تمام»، فهذه لمبة بيان وليست تشخيصًا. اسأليه مرة ثانية.', en: 'If he says "I\'m fine", that is an indicator light, not a diagnosis. Ask once more.' },
     ],
     advice: {
+      arFatma: 'ستقضيان الشهور الأولى في التعرّف إلى بعضكما. أن تجهلي شيئًا عن الآخر الآن ليس تقصيرًا، بل هو جدول الرحلة الطبيعي.',
       ar: 'ستقضيان الشهور الأولى في التعرّف إلى بعضكما. أن تجهل شيئًا عن الآخر الآن ليس تقصيرًا، بل هو جدول الرحلة الطبيعي.',
       en: 'You will spend the first months getting to know each other. Not knowing something yet is not a failing. It is simply where the journey starts.',
     },
@@ -62,6 +64,7 @@ NewlywedLine.stops = [
       { ar: 'طباعكِ أنتِ لطيفة كلها. هذا هو الموقف الرسمي، وقد نُصح بالتمسّك به.', en: 'Your own quirks are all charming. That is the official position, and he has been advised to hold it.' },
     ],
     advice: {
+      arFatma: 'قبل أن تذكري ما يضايقك، قولي بصوت مسموع شيئًا يعجبك في الآخر. ليس مجاملة، بل حتى لا ينسى أحدكما الصورة كاملة.',
       ar: 'قبل أن تذكر ما يضايقك، قل بصوت مسموع شيئًا يعجبك في الآخر. ليس مجاملة، بل حتى لا ينسى أحدكما الصورة كاملة.',
       en: 'Before you mention what annoys you, say out loud something you admire. Not as flattery, but so that neither of you loses sight of the whole person.',
     },

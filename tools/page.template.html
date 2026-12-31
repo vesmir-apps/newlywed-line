@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  Made by tools/build_pages.py from tools/page.template.html. Change the template,
+  not ahmed/index.html or fatma/index.html.
+
+  The page of one of the two apps "The Newlywed Line" (خط العرسان). data-owner says
+  whose it is; everything else is in ../shared/ and is the same for both.
+  It holds only the frame (header, menu, footer). shared/js/main.js draws each screen
+  inside <main id="view">. See LEEME-CODIGO.md for the map of the files.
+-->
+<html lang="ar" dir="rtl" data-owner="{{owner}}">
+<head>
+  <meta charset="utf-8">
+  <title>خط العرسان</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c4f9f">
+  <meta name="apple-mobile-web-app-title" content="{{shortName}}">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../shared/icons/{{owner}}-180.png">
+  <link rel="icon" href="../shared/icons/{{owner}}.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/css/fonts.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/screens.css">
+</head>
+<body>
+  <header class="top">
+    <a id="app-name" href="#home">خط العرسان</a>
+    <nav id="menu" aria-label="القائمة الرئيسية">
+      <a href="#home" data-label="navHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 21l1.5-3M16 21l-1.5-3M8 14.5h.01M16 14.5h.01"/></svg><span>الخط</span></a>
+      <a href="#missions" data-label="navMissions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19M12 6.5h8M12 13.5h8M12 20.5h8"/></svg><span>المهام</span></a>
+      <a href="#test" data-label="navTest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10v7H8l-4 3zM20 10v9l-3-2h-6v-2"/></svg><span>الاختبار</span></a>
+      <a href="#brake" data-label="navBrake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v7M6 10h12v4a6 6 0 0 1-12 0zM12 14v2"/></svg><span>الفرامل</span></a>
+    </nav>
+    <button id="language" type="button">English</button>
+  </header>
+
+  <main id="view"></main>
+  <footer><p id="gift"></p></footer>
+
+  <!-- Order matters: data first, then calculations, then screens, then main.js -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/data/ui-text.js"></script>
+  <script src="../shared/js/data/stops-early.js"></script>
+  <script src="../shared/js/data/stops-late.js"></script>
+  <script src="../shared/js/data/quotes.js"></script>
+  <script src="../shared/js/data/missions.js"></script>
+  <script src="../shared/js/data/quiz.js"></script>
+  <script src="../shared/js/data/emergencies.js"></script>
+  <script src="../shared/js/logic.js"></script>
+  <script src="../shared/js/storage.js"></script>
+  <script src="../shared/js/install.js"></script>
+  <script src="../shared/js/art.js"></script>
+  <script src="../shared/js/views/helpers.js"></script>
+  <script src="../shared/js/views/line-view.js"></script>
+  <script src="../shared/js/views/missions-view.js"></script>
+  <script src="../shared/js/views/test-view.js"></script>
+  <script src="../shared/js/views/brake-view.js"></script>
+  <script src="../shared/js/main.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ const FILES = [
 ];
 
 for (const file of FILES) {
-  const fullPath = path.join(__dirname, '..', 'js', file);
+  const fullPath = path.join(__dirname, '..', 'shared', 'js', file);
   vm.runInThisContext(fs.readFileSync(fullPath, 'utf8'), { filename: fullPath });
 }
 

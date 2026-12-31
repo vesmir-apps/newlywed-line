@@ -1,15 +1,15 @@
 /*
- * missions-view.js — screen of the daily missions, team points and medals.
+ * missions-view.js — screen of the daily missions, points and medals.
  * Buttons carry data-action attributes; main.js listens to them.
  * Depends on: helpers.js, logic.js, missions.js.
  */
 NewlywedLine.missionsView = (function () {
   const { helpers, logic, app, missions, medals } = NewlywedLine;
-  const { text, pick, number, personName } = helpers;
+  const { text, pick, number, owner: appOwner } = helpers;
 
   function missionCard({ owner, points, mission }, doneToday) {
     const done = doneToday.includes(owner);
-    const title = owner === 'both' ? text('missionTogether') : personName(owner);
+    const title = owner === 'both' ? text('missionTogether') : text('missionSecret');
     return `
       <li class="ticket ${owner} ${done ? 'done' : ''}">
         <h2>${title} <span>${text('pointsWorth', { points })}</span></h2>
@@ -39,9 +39,9 @@ NewlywedLine.missionsView = (function () {
       <div class="band">
         <h1 tabindex="-1">${text('missionsTitle')}</h1>
         <p class="lead">${text('missionsIntro')}</p>
-        <ul class="missions">${logic.pickDailyMissions(missions, now).map((item) => missionCard(item, doneToday)).join('')}</ul>
+        <ul class="missions">${logic.missionsFor(appOwner, missions, now).map((item) => missionCard(item, doneToday)).join('')}</ul>
         <section class="score">
-          <p><b>${number(points)}</b> ${text('teamPoints')}</p>
+          <p><b>${number(points)}</b> ${text('yourPoints')}</p>
           <div><h2>${text('medalsTitle')}</h2>
           <ol class="medals">${medals.map((medal) => medalRow(medal, points)).join('')}</ol></div>
         </section>

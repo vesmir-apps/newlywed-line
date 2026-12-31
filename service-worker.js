@@ -4,9 +4,10 @@
  * What it does: the browser runs this file in the background. It saves a copy of
  * every file in the phone and answers from that copy.
  * How to use it: after changing ANY file of the app, run
- *     python3 tools/make_offline_list.py
- * It writes a new version in offline-files.js. The phones download it in the
- * background and use it the next time the app is closed and opened again.
+ *     python3 tools/build_all.py
+ * It writes a new version in offline-files.js. When the app is opened, the phone
+ * downloads it in the background and shows it the next time.
+ * It is in the main folder because it serves both apps, ahmed/ and fatma/.
  * Depends on: offline-files.js.
  */
 importScripts('offline-files.js'); // gives self.OFFLINE = { version, files }
@@ -23,6 +24,9 @@ const CACHE_NAME = PREFIX + self.OFFLINE.version;
 async function saveFiles() {
   const cache = await caches.open(CACHE_NAME);
   await cache.addAll(self.OFFLINE.files.map((file) => new Request(file, { cache: 'reload' })));
+  // Replaces the previous version now. It is safe with a page open, because the page
+  // has already loaded all its files.
+  await self.skipWaiting();
 }
 
 async function deleteOldCopies() {

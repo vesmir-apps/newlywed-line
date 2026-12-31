@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const { logic, missions, quizQuestions, quizResults, storage } = require('./load-app.js');
 
 const ids = quizQuestions.map((question) => question.id);
-const newQuiz = (first = 'ahmed') => logic.startQuiz(ids, first, [], Math.random);
+const newQuiz = () => logic.startQuiz(ids, [], Math.random);
 
 test('texts are filled in and numbers use Arabic digits only in Arabic', () => {
   assert.equal(logic.fillText('{a} of {b} {c}', { a: 1, b: 2 }), '1 of 2 {c}');
@@ -47,40 +47,58 @@ test('marking and unmarking a mission leaves the points as they were', () => {
   assert.equal(logic.totalPoints(done), 20);
 });
 
-test('the phone changes hands only twice in a test, whoever starts', () => {
-  for (const first of ['ahmed', 'fatma']) {
-    const steps = logic.quizSteps(newQuiz(first));
-    const changes = steps.filter((step, index) => index > 0 && step.answerer !== steps[index - 1].answerer);
-    assert.equal(steps.length, 16);
-    assert.equal(changes.length, 2);
-    assert.equal(steps[0].answerer, first);
+// Answers a whole test: guessOf(index) says what the other person guesses.
+function finishQuiz(quiz, guessOf) {
+  return quiz.questionIds.reduce((state, id, index) => (
+    { ...state, answers: [...state.answers, 0, guessOf(index)], revealed: index + 1 }), quiz);
+}
+
+test('each question goes through answer, guess and result, in that order', () => {
+  let quiz = newQuiz();
+  assert.equal(quiz.questionIds.length, 6);
+  const kinds = [];
+  for (let step = logic.quizStep(quiz); step.kind !== 'result'; step = logic.quizStep(quiz)) {
+    kinds.push(step.kind);
+    quiz = step.kind === 'reveal' ? { ...quiz, revealed: quiz.revealed + 1 } : { ...quiz, answers: [...quiz.answers, 0] };
   }
+  assert.deepEqual(kinds, Array(6).fill(['answer', 'guess', 'reveal']).flat());
 });
 
-test('score: all equal gives 8, all different gives 0', () => {
-  const quiz = newQuiz();
-  assert.equal(logic.quizResult({ ...quiz, answers: Array(16).fill(2) }).score, 8);
-  // The first of each group of 8 is a real answer (0) and the next four are guesses (1).
-  const wrong = logic.quizSteps(quiz).map((step) => (step.subject === step.answerer ? 0 : 1));
-  assert.equal(logic.quizResult({ ...quiz, answers: wrong }).score, 0);
+test('score: all equal gives 6, all different gives 0, half gives 3', () => {
+  assert.equal(logic.quizResult(finishQuiz(newQuiz(), () => 0)).score, 6);
+  assert.equal(logic.quizResult(finishQuiz(newQuiz(), () => 1)).score, 0);
+  assert.equal(logic.quizResult(finishQuiz(newQuiz(), (index) => index % 2)).score, 3);
 });
 
-test('nobody can undo to see the answers of the other person', () => {
-  const quiz = newQuiz('ahmed');
-  assert.equal(logic.canUndoAnswer(quiz), false);
-  assert.equal(logic.canUndoAnswer({ ...quiz, answers: [0, 1] }), true);
-  assert.equal(logic.canUndoAnswer({ ...quiz, holder: 'fatma', answers: [0, 1, 2, 3] }), false);
+test('nobody sees the secret mission of the other person, and both see the same one for two', () => {
+  for (let day = 1; day <= 30; day++) {
+    const date = new Date(2027, 0, day);
+    const [hisOwn, hisShared] = logic.missionsFor('ahmed', missions, date);
+    const [herOwn, herShared] = logic.missionsFor('fatma', missions, date);
+    assert.ok(missions.ahmed.includes(hisOwn.mission));
+    assert.ok(missions.fatma.includes(herOwn.mission));
+    assert.equal(hisShared.mission, herShared.mission);
+  }
 });
 
 test('a second test uses first the questions that have not appeared', () => {
   const first = newQuiz();
-  const second = logic.startQuiz(ids, 'fatma', first.questionIds, Math.random);
+  const second = logic.startQuiz(ids, first.questionIds, Math.random);
   const unused = ids.filter((id) => !first.questionIds.includes(id));
   unused.forEach((id) => assert.ok(second.questionIds.includes(id)));
 });
 
 test('every possible score has a diagnosis', () => {
-  for (let score = 0; score <= 8; score++) assert.ok(logic.pickDiagnosis(quizResults, score));
+  for (let score = 0; score <= 6; score++) assert.ok(logic.pickDiagnosis(quizResults, score));
+});
+
+test('a test in progress is kept only if its numbers make sense', () => {
+  const quiz = { ...newQuiz(), answers: [0, 1, 2], revealed: 1 };
+  assert.deepEqual(storage.cleanProgress({ quiz }).quiz, quiz);
+  assert.equal(storage.cleanProgress({ quiz: { ...quiz, revealed: 3 } }).quiz, null);
+  assert.equal(storage.cleanProgress({ quiz: { ...quiz, answers: Array(9).fill(0) } }).quiz, null);
+  // The first version of the app saved tests without "revealed".
+  assert.equal(storage.cleanProgress({ quiz: { questionIds: quiz.questionIds, answers: [], first: 'ahmed' } }).quiz, null);
 });
 
 test('damaged saved data does not break the app', () => {
